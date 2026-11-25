@@ -1,0 +1,26 @@
+yaml
+
+services:
+  mc:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft-server
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "PAPER" # Options: VANILLA, PAPER, FABRIC, FORGE, etc.
+      MEMORY: "4G"
+      TZ: "Africa/Johannesburg"
+    volumes:
+      - ./data:/data
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+Use code with caution.
+
+Quick Setup & Commands
+
+• Start the server: Run docker compose up -d in the folder containing compose.yaml.
+• View startup logs: Run docker compose logs -f to watch world generation and check for errors.
+• Stop the server: Run docker compose stop.
+• Connect: Join via localhost:25565 (or your host machine's IP address) in Minecraft: Java Edition.
