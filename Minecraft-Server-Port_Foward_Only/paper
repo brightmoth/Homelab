@@ -24,3 +24,22 @@ Quick Setup & Commands
 • View startup logs: Run docker compose logs -f to watch world generation and check for errors.
 • Stop the server: Run docker compose stop.
 • Connect: Join via localhost:25565 (or your host machine's IP address) in Minecraft: Java Edition.
+
+to update:
+2. Pull the latest Docker image: Run this in the same directory as your YAML file so your Java runtime and startup scripts stay current:bash
+docker compose pull
+Use code with caution.
+3. Recreate and start the container:bash
+docker compose up -d
+
+
+Optional: Pinning a Specific Version
+
+If you ever want to prevent automatic major version jumps until your plugins are ready, add a VERSION line under environment:
+yaml
+    environment:
+      EULA: "TRUE"
+      TYPE: "PAPER"
+      VERSION: "1.21.11" # Replace with your preferred version
+      MEMORY: "4G"
+      TZ: "Africa/Johannesburg"
